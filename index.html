@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whitemars | Premium Electric Mobility Egypt</title>
+    <meta name="description" content="Whitemars offers premium electric vehicles for compounds, resorts, and campuses in Egypt. Discover the future of controlled mobility with our high-performance electric fleet." />
+    <meta name="keywords" content="electric vehicles Egypt, Whitemars, electric mobility, compound transport, resort vehicles, campus mobility, electric cars Egypt" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://whitemars.com/" />
+    <meta property="og:title" content="Whitemars | Premium Electric Mobility Egypt" />
+    <meta property="og:description" content="Premium electric vehicles designed for controlled environments. Explore our fleet of high-performance electric cars for compounds and resorts." />
+    <meta property="og:image" content="https://ik.imagekit.io/6aokdqfct/4f960841-7dda-4985-a05e-a5c0ae487683.jpeg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://whitemars.com/" />
+    <meta property="twitter:title" content="Whitemars | Premium Electric Mobility Egypt" />
+    <meta property="twitter:description" content="Premium electric vehicles designed for controlled environments. Explore our fleet of high-performance electric cars for compounds and resorts." />
+    <meta property="twitter:image" content="https://ik.imagekit.io/6aokdqfct/4f960841-7dda-4985-a05e-a5c0ae487683.jpeg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Whitemars Electric Mobility",
+        "alternateName": "Whitemars Egypt",
+        "url": "https://whitemars.com",
+        "logo": "https://whitemars.com/logo.png",
+        "description": "Whitemars is Egypt’s leading electric mobility brand, specializing in premium compact electric vehicles for compounds, resorts, and campuses.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cairo",
+          "addressCountry": "EG"
+        },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+20-115-599-8338",
+            "contactType": "sales",
+            "email": "sales@whitemars.com",
+            "areaServed": "EG",
+            "availableLanguage": ["en", "ar"]
+          }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/share/18J4af2xyo/",
+          "https://www.instagram.com/whitemarsegypt",
+          "https://www.tiktok.com/@whitemarsegypt"
+        ]
+      }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        [x-cloak] { display: none !important; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .font-arabic { font-family: 'Noto Sans Arabic', sans-serif; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: black;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: black;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+    </style>
+</head>
+<body 
+    x-data="whitemarsApp()"
+    class="bg-[#050505] text-white antialiased"
+    :class="lang === 'ar' ? 'font-arabic' : 'font-sans'"
+    :dir="lang === 'ar' ? 'rtl' : 'ltr'"
+>
+
+    <!-- Announcement Box -->
+    <div x-show="showAnnouncement" class="bg-white text-black py-2 px-6 text-center text-[10px] font-black uppercase tracking-[0.2em] relative z-[60]">
+        <span class="mr-2 opacity-40" x-text="announcementTitle + ':'"></span>
+        <span x-text="announcementText"></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav 
+        :class="(scrolled || view !== 'home') ? 'bg-black/80 backdrop-blur-lg py-4' : 'bg-transparent py-6'"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+    >
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-8">
+                <button @click="view = 'home'; window.scrollTo(0,0)" class="text-2xl font-black tracking-tighter">WHITEMARS</button>
+                <div x-show="view === 'home'" class="hidden md:flex items-center gap-6 text-sm font-medium uppercase tracking-widest text-white/70">
+                    <a href="#what-we-do" class="hover:text-white transition-colors" x-text="t.whatWeDo"></a>
+                    <a href="#models" class="hover:text-white transition-colors" x-text="t.models"></a>
+                    <a href="#eco-rider" class="hover:text-white transition-colors" x-text="t.ecoRider"></a>
+                    <a href="#contact" class="hover:text-white transition-colors" x-text="t.contact"></a>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button 
+                    @click="toggleLang()"
+                    class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest border border-white/20 px-3 py-1.5 rounded-full hover:bg-white hover:text-black transition-all"
+                    :aria-label="lang === 'en' ? 'Switch to Arabic' : 'التغيير إلى الإنجليزية'"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span x-text="lang === 'en' ? 'العربية' : 'English'"></span>
+                </button>
+                <button 
+                    @click="isDemoModalOpen = true"
+                    class="hidden md:block btn-primary !py-2 !px-6 !text-xs"
+                    x-text="t.bookDemo"
+                ></button>
+                <button 
+                    class="md:hidden text-white"
+                    @click="isMenuOpen = !isMenuOpen"
+                    aria-label="Toggle Menu"
+                >
+                    <svg x-show="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    <svg x-show="isMenuOpen" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div 
+        x-show="isMenuOpen" 
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 -translate-y-4"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-4"
+        class="fixed inset-0 z-40 bg-black pt-24 px-6 md:hidden"
+        x-cloak
+    >
+        <div class="flex flex-col gap-8 text-2xl font-bold uppercase tracking-widest">
+            <a href="#what-we-do" @click="isMenuOpen = false" x-text="t.whatWeDo"></a>
+            <a href="#models" @click="isMenuOpen = false" x-text="t.models"></a>
+            <a href="#eco-rider" @click="isMenuOpen = false" x-text="t.ecoRider"></a>
+            <a href="#contact" @click="isMenuOpen = false" x-text="t.contact"></a>
+            <button 
+                @click="isDemoModalOpen = true; isMenuOpen = false"
+                class="btn-primary w-full"
+                x-text="t.bookDemo"
+            ></button>
+        </div>
+    </div>
+
+    <main>
+        <!-- Home View -->
+        <div x-show="view === 'home'">
+            <!-- Hero Section -->
+            <section class="relative h-screen overflow-hidden">
+                <template x-for="(slide, idx) in heroSlides" :key="idx">
+                    <div 
+                        x-show="currentSlide === idx"
+                        x-transition:enter="transition ease-out duration-1000"
+                        x-transition:enter-start="opacity-0"
+                        x-transition:enter-end="opacity-100"
+                        x-transition:leave="transition ease-in duration-1000"
+                        x-transition:leave-start="opacity-100"
+                        x-transition:leave-end="opacity-0"
+                        class="absolute inset-0"
+                    >
+                        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black"></div>
+                        <img :src="slide.image" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="max-w-7xl mx-auto px-6 w-full">
+                                <div class="max-w-3xl">
+                                    <h1 
+                                        class="text-5xl md:text-8xl font-black tracking-tighter mb-6 leading-none"
+                                        x-text="lang === 'en' ? slide.titleEn : slide.titleAr"
+                                    ></h1>
+                                    <p 
+                                        class="text-lg md:text-xl text-white/70 mb-10 max-w-xl"
+                                        x-text="lang === 'en' ? slide.subtitleEn : slide.subtitleAr"
+                                    ></p>
+                                    <div class="flex flex-col sm:flex-row gap-4">
+                                        <button @click="isDemoModalOpen = true" class="btn-primary" x-text="t.bookDemo"></button>
+                                        <a href="#models" class="btn-outline" x-text="t.viewModels"></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                
+                <!-- Slider Controls -->
+                <div class="absolute bottom-12 left-0 right-0 z-20">
+                    <div class="max-w-7xl mx-auto px-6 flex justify-between items-end">
+                        <div class="flex gap-2">
+                            <template x-for="(_, idx) in heroSlides" :key="idx">
+                                <button
+                                    @click="currentSlide = idx"
+                                    :class="currentSlide === idx ? 'w-12 bg-white' : 'w-6 bg-white/30'"
+                                    class="h-1 transition-all duration-500 rounded-full"
+                                ></button>
+                            </template>
+                        </div>
+                        <div class="hidden md:flex gap-4">
+                            <button @click="prevSlide()" class="p-3 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                            </button>
+                            <button @click="nextSlide()" class="p-3 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What We Do -->
+            <section id="what-we-do" class="py-24 bg-[#050505]">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="grid md:grid-cols-2 gap-16 items-center mb-24">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.3em] text-white/40 mb-4 block" x-text="t.whatWeDo"></span>
+                            <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-8 leading-tight" x-text="t.builtForReal"></h2>
+                            <p class="text-xl text-white/60 mb-8 leading-relaxed" x-text="t.whoWeAreDesc"></p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="glass-card p-6">
+                                    <h3 class="font-bold mb-2 uppercase tracking-wider text-sm" x-text="t.securityPatrol"></h3>
+                                    <p class="text-xs text-white/50" x-text="t.securityPatrolDesc"></p>
+                                </div>
+                                <div class="glass-card p-6">
+                                    <h3 class="font-bold mb-2 uppercase tracking-wider text-sm" x-text="t.compoundTransport"></h3>
+                                    <p class="text-xs text-white/50" x-text="t.compoundTransportDesc"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="aspect-square rounded-3xl overflow-hidden">
+                                <img src="https://ik.imagekit.io/6aokdqfct/4f960841-7dda-4985-a05e-a5c0ae487683.jpeg" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute -bottom-8 -left-8 glass-card p-8 max-w-xs">
+                                <h4 class="text-3xl font-black mb-2">100%</h4>
+                                <p class="text-sm text-white/60 uppercase tracking-widest font-bold" x-text="t.whyElectric"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-4 gap-8">
+                        <template x-for="item in features" :key="item.title">
+                            <div class="glass-card p-8">
+                                <h3 class="text-lg font-bold mb-4 uppercase tracking-wider" x-text="item.title"></h3>
+                                <p class="text-sm text-white/50 leading-relaxed" x-text="item.desc"></p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Models Section -->
+            <section id="models" class="py-24 bg-white text-black">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.3em] text-black/40 mb-4 block" x-text="t.theFleet"></span>
+                            <h2 class="text-4xl md:text-6xl font-black tracking-tighter leading-tight" x-text="t.realVehicles"></h2>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <template x-for="model in models" :key="model.id">
+                            <div class="group bg-gray-50 rounded-[2.5rem] overflow-hidden border border-gray-100 transition-all hover:shadow-2xl hover:-translate-y-2">
+                                <div class="aspect-[4/3] overflow-hidden relative">
+                                    <img :src="model.image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                    <div class="absolute top-6 left-6 flex gap-2">
+                                        <span class="bg-black text-white px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest" x-text="lang === 'en' ? model.typeEn : model.typeAr"></span>
+                                        <template x-if="model.basePrice">
+                                            <span class="bg-white/90 backdrop-blur-md text-black px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm" x-text="t.inStock"></span>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="p-8">
+                                    <div class="flex justify-between items-start mb-6">
+                                        <div>
+                                            <h3 class="text-3xl font-black tracking-tighter mb-1" x-text="lang === 'en' ? model.name : model.nameAr"></h3>
+                                            <p class="text-black/40 text-xs font-bold uppercase tracking-widest" x-text="lang === 'en' ? model.description : model.descriptionAr"></p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-[10px] font-black text-black/40 uppercase tracking-widest mb-1" x-text="t.price"></p>
+                                            <p class="text-lg font-black tracking-tighter" x-text="model.basePrice ? model.basePrice.toLocaleString() + ' EGP' : t.byRequest"></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4 mb-8">
+                                        <div class="bg-white p-4 rounded-2xl border border-gray-100">
+                                            <p class="text-[10px] font-black text-black/40 uppercase tracking-widest mb-1" x-text="t.seats"></p>
+                                            <p class="font-bold" x-text="model.specs.seats"></p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-2xl border border-gray-100">
+                                            <p class="text-[10px] font-black text-black/40 uppercase tracking-widest mb-1" x-text="t.range"></p>
+                                            <p class="font-bold" x-text="lang === 'en' ? model.specs.range : model.specs.rangeAr"></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex gap-3">
+                                        <button @click="openConfig(model)" class="flex-1 bg-black text-white py-4 rounded-2xl font-bold uppercase text-xs tracking-widest hover:bg-gray-800 transition-all" x-text="t.configure"></button>
+                                        <button @click="openQuote(model)" class="flex-1 border border-black/10 rounded-2xl hover:bg-black hover:text-white transition-all font-bold uppercase text-[10px] tracking-widest text-center" x-text="t.requestQuote"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Use Cases -->
+            <section id="use-cases" class="py-24 bg-white text-black">
+                <div class="max-w-7xl mx-auto px-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.3em] text-black/40 mb-4 block" x-text="t.useCases"></span>
+                    <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-16 leading-tight">Versatile Deployment</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <template x-for="item in useCases" :key="item.title">
+                            <div class="group relative aspect-[4/5] rounded-3xl overflow-hidden">
+                                <img :src="item.img" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
+                                    <h3 class="text-white text-2xl font-black mb-2" x-text="item.title"></h3>
+                                    <p class="text-white/60 text-sm leading-relaxed" x-text="item.desc"></p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eco Rider -->
+            <section id="eco-rider" class="py-24 bg-[#050505] relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-6 relative z-10">
+                    <div class="grid md:grid-cols-2 gap-16 items-center">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.3em] text-white/40 mb-4 block" x-text="t.ecoRider"></span>
+                            <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-8 leading-tight" x-text="t.ecoRiderPlatform"></h2>
+                            <p class="text-xl text-white/60 mb-10 leading-relaxed" x-text="t.ecoRiderDesc"></p>
+                            <button class="btn-primary" x-text="t.openPlatform"></button>
+                        </div>
+                        <div class="relative">
+                            <div class="glass-card p-4 rotate-3 transform hover:rotate-0 transition-transform duration-500">
+                                <img src="https://ik.imagekit.io/6aokdqfct/nova%20hero%20.jpeg" class="rounded-xl shadow-2xl">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Service & Support -->
+            <section class="py-24 bg-[#050505] border-t border-white/10">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="grid md:grid-cols-2 gap-16 items-center">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.3em] text-white/40 mb-4 block" x-text="t.serviceSupport"></span>
+                            <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-8 leading-tight" x-text="t.serviceSupportTitle"></h2>
+                            <p class="text-xl text-white/60 mb-10 leading-relaxed" x-text="t.afterSalesDesc"></p>
+                            <div class="grid gap-4">
+                                <div class="flex items-center gap-4 p-6 bg-white/5 rounded-2xl border border-white/10">
+                                    <span class="font-bold uppercase tracking-widest text-sm" x-text="t.spareParts"></span>
+                                </div>
+                                <div class="flex items-center gap-4 p-6 bg-white/5 rounded-2xl border border-white/10">
+                                    <span class="font-bold uppercase tracking-widest text-sm" x-text="t.maintTeam"></span>
+                                </div>
+                                <div class="flex items-center gap-4 p-6 bg-white/5 rounded-2xl border border-white/10">
+                                    <span class="font-bold uppercase tracking-widest text-sm" x-text="t.techSupport"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-10">
+                            <h3 class="text-2xl font-black mb-6 uppercase tracking-widest" x-text="t.homeServiceTitle"></h3>
+                            <p class="text-white/60 leading-relaxed mb-8" x-text="t.homeServiceDesc"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-24 bg-white text-black">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="grid lg:grid-cols-2 gap-24">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.3em] text-black/40 mb-4 block" x-text="t.contact"></span>
+                            <h2 class="text-5xl md:text-8xl font-black tracking-tighter mb-12 leading-none text-black" x-text="t.getInTouch"></h2>
+                            <div class="space-y-8">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-12 h-12 bg-black text-white rounded-2xl flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] font-black text-black/40 uppercase tracking-widest mb-1" x-text="t.phone"></p>
+                                        <p class="text-xl font-bold" x-text="contactInfo.phone"></p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-6">
+                                    <div class="w-12 h-12 bg-black text-white rounded-2xl flex items-center justify-center shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                    </div>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <p class="text-[10px] font-black text-black/40 uppercase tracking-widest mb-1" x-text="t.salesInquiries || 'Sales'"></p>
+                                            <p class="text-xl font-bold" x-text="contactInfo.salesEmail"></p>
+                                        </div>
+                                        <div>
+                                            <p class="text-[10px] font-black text-black/40 uppercase tracking-widest mb-1" x-text="t.supportInquiries || 'Support'"></p>
+                                            <p class="text-xl font-bold" x-text="contactInfo.supportEmail"></p>
+                                        </div>
+                                        <div>
+                                            <p class="text-[10px] font-black text-black/40 uppercase tracking-widest mb-1" x-text="t.securityInquiries || 'Security sector inquiries'"></p>
+                                            <p class="text-xl font-bold" x-text="contactInfo.securityEmail"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-10 rounded-[2.5rem] border border-gray-100">
+                            <form action="https://formspree.io/f/xvzblabw" method="POST" class="space-y-6">
+                                <input type="hidden" name="form_type" value="General Contact">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label for="contact-name" class="text-[10px] font-black uppercase tracking-widest text-black/40 px-2" x-text="t.fullName"></label>
+                                        <input id="contact-name" name="Name" type="text" required class="w-full bg-white border border-gray-200 rounded-2xl px-6 py-4 focus:outline-none focus:ring-2 focus:ring-black/5 transition-all" placeholder="John Doe">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label for="contact-phone" class="text-[10px] font-black uppercase tracking-widest text-black/40 px-2" x-text="t.phone"></label>
+                                        <input id="contact-phone" name="Phone" type="tel" required class="w-full bg-white border border-gray-200 rounded-2xl px-6 py-4 focus:outline-none focus:ring-2 focus:ring-black/5 transition-all" placeholder="+20...">
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="contact-email" class="text-[10px] font-black uppercase tracking-widest text-black/40 px-2" x-text="t.email"></label>
+                                    <input id="contact-email" name="Email" type="email" required class="w-full bg-white border border-gray-200 rounded-2xl px-6 py-4 focus:outline-none focus:ring-2 focus:ring-black/5 transition-all" placeholder="john@example.com">
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="contact-company" class="text-[10px] font-black uppercase tracking-widest text-black/40 px-2" x-text="t.company"></label>
+                                    <input id="contact-company" name="Company" type="text" required class="w-full bg-white border border-gray-200 rounded-2xl px-6 py-4 focus:outline-none focus:ring-2 focus:ring-black/5 transition-all" placeholder="Company Name">
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="contact-message" class="text-[10px] font-black uppercase tracking-widest text-black/40 px-2" x-text="t.message"></label>
+                                    <textarea id="contact-message" name="Message" rows="4" class="w-full bg-white border border-gray-200 rounded-2xl px-6 py-4 focus:outline-none focus:ring-2 focus:ring-black/5 transition-all" placeholder="How can we help?"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-black text-white py-5 rounded-2xl font-black uppercase tracking-[0.2em] hover:bg-gray-800 transition-all" x-text="t.sendInquiry"></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Legal View -->
+        <div x-show="view !== 'home'" class="pt-32 pb-24 px-6 max-w-4xl mx-auto" x-cloak>
+            <h1 class="text-5xl font-black tracking-tighter mb-12" x-text="legalContent[view]?.title"></h1>
+            <div class="prose prose-invert max-w-none">
+                <p class="text-xl text-white/60 leading-relaxed whitespace-pre-line" x-text="legalContent[view]?.text"></p>
+            </div>
+            <button @click="view = 'home'; window.scrollTo(0,0)" class="mt-12 btn-outline" x-text="lang === 'en' ? 'Back to Home' : 'العودة للرئيسية'"></button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-24 bg-black border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-2 md:col-span-1">
+                    <div class="text-2xl font-black tracking-tighter mb-6">WHITEMARS</div>
+                    <p class="text-white/40 text-sm mb-8 max-w-xs" x-text="t.whoWeAreDesc"></p>
+                </div>
+                <div>
+                    <h4 class="text-white font-black uppercase tracking-widest text-xs mb-6" x-text="t.aboutWhitemars"></h4>
+                    <ul class="space-y-4 text-sm text-white/40">
+                        <li><a href="#what-we-do" class="hover:text-white transition-colors" x-text="t.whatWeDo"></a></li>
+                        <li><a href="#models" class="hover:text-white transition-colors" x-text="t.models"></a></li>
+                        <li><a href="#eco-rider" class="hover:text-white transition-colors" x-text="t.ecoRider"></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-black uppercase tracking-widest text-xs mb-6" x-text="t.legal"></h4>
+                    <ul class="space-y-4 text-sm text-white/40">
+                        <li><button @click="view = 'privacy'; window.scrollTo(0,0)" class="hover:text-white transition-colors" x-text="t.privacyPolicy"></button></li>
+                        <li><button @click="view = 'terms'; window.scrollTo(0,0)" class="hover:text-white transition-colors" x-text="t.termsOfService"></button></li>
+                        <li><button @click="view = 'cookies'; window.scrollTo(0,0)" class="hover:text-white transition-colors" x-text="t.cookiePolicy"></button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-black uppercase tracking-widest text-xs mb-6" x-text="t.contact"></h4>
+                    <ul class="space-y-4 text-sm text-white/40">
+                        <li><a :href="'mailto:' + contactInfo.salesEmail" class="hover:text-white transition-colors" x-text="contactInfo.salesEmail"></a></li>
+                        <li><a :href="'mailto:' + contactInfo.supportEmail" class="hover:text-white transition-colors" x-text="contactInfo.supportEmail"></a></li>
+                        <li><a :href="'mailto:' + contactInfo.securityEmail" class="hover:text-white transition-colors" x-text="contactInfo.securityEmail"></a></li>
+                        <li><a :href="'tel:' + contactInfo.phone" class="hover:text-white transition-colors" x-text="contactInfo.phone"></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+                <p class="text-white/20 text-[10px] font-bold uppercase tracking-widest">© 2026 WHITEMARS. <span x-text="t.rights"></span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Demo Modal -->
+    <div x-show="isDemoModalOpen" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-6">
+        <div @click="isDemoModalOpen = false" class="absolute inset-0 bg-black/90 backdrop-blur-xl"></div>
+        <div class="relative bg-white text-black w-full max-w-2xl rounded-[2.5rem] overflow-hidden">
+            <div class="p-10">
+                <div class="flex justify-between items-start mb-8">
+                    <h2 class="text-4xl font-black tracking-tighter uppercase" x-text="t.bookDemo"></h2>
+                    <button @click="isDemoModalOpen = false" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <form action="https://formspree.io/f/xvzblabw" method="POST" class="space-y-6">
+                    <input type="hidden" name="form_type" value="Demo Request">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <input name="Name" type="text" required :placeholder="t.fullName" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4">
+                        <input name="Phone" type="tel" required :placeholder="t.phone" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4">
+                    </div>
+                    <input name="Email" type="email" required :placeholder="t.email" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4">
+                    <input name="Company" type="text" required :placeholder="t.company" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4">
+                    <button type="submit" class="w-full bg-black text-white py-5 rounded-2xl font-black uppercase tracking-widest" x-text="t.requestDemo"></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Config Modal -->
+    <div x-show="isConfigModalOpen" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-6">
+        <div @click="isConfigModalOpen = false" class="absolute inset-0 bg-black/90 backdrop-blur-xl"></div>
+        <div class="relative bg-white text-black w-full max-w-4xl rounded-[2.5rem] overflow-hidden flex flex-col md:flex-row max-h-[90vh]">
+            <div class="md:w-1/2 bg-gray-100 relative">
+                <img :src="selectedModel?.image" class="w-full h-full object-cover">
+            </div>
+            <div class="md:w-1/2 p-10 overflow-y-auto">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 class="text-4xl font-black tracking-tighter" x-text="lang === 'en' ? selectedModel?.name : selectedModel?.nameAr"></h2>
+                    <button @click="isConfigModalOpen = false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                </div>
+                
+                <div class="space-y-6 mb-8">
+                    <label class="flex items-center justify-between p-4 bg-gray-50 rounded-2xl border border-gray-200 cursor-pointer">
+                        <span class="font-bold" x-text="t.lithiumOption"></span>
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs font-bold">+90,000 EGP</span>
+                            <input type="checkbox" x-model="lithium" class="w-5 h-5 accent-black">
+                        </div>
+                    </label>
+                </div>
+
+                <div class="pt-6 border-t border-gray-100">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <p class="text-[10px] font-black text-black/40 uppercase tracking-widest mb-1" x-text="t.price"></p>
+                            <p class="text-3xl font-black tracking-tighter" x-text="totalPrice.toLocaleString() + ' EGP'"></p>
+                        </div>
+                    </div>
+                    <button @click="isConfigModalOpen = false; isQuoteModalOpen = true" class="w-full bg-black text-white py-5 rounded-2xl font-black uppercase tracking-widest" x-text="t.requestQuote"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Modal -->
+    <div x-show="isQuoteModalOpen" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-6">
+        <div @click="isQuoteModalOpen = false" class="absolute inset-0 bg-black/90 backdrop-blur-xl"></div>
+        <div class="relative bg-white text-black w-full max-w-2xl rounded-[2.5rem] overflow-hidden">
+            <div class="p-10">
+                <div class="flex justify-between items-start mb-8">
+                    <div>
+                        <h2 class="text-4xl font-black tracking-tighter uppercase" x-text="t.requestQuote"></h2>
+                        <p class="text-black/40 font-bold uppercase text-xs tracking-widest mt-2" x-text="selectedModel?.name"></p>
+                    </div>
+                    <button @click="isQuoteModalOpen = false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                </div>
+                <form action="https://formspree.io/f/xwvnyonw" method="POST" class="grid md:grid-cols-2 gap-6">
+                    <input type="hidden" name="form_type" value="Quote Request">
+                    <input type="hidden" name="Vehicle Model" :value="selectedModel?.name">
+                    <input name="Name" type="text" required :placeholder="t.fullName" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4">
+                    <input name="Phone" type="tel" required :placeholder="t.phone" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4">
+                    <input name="Email" type="email" required :placeholder="t.email" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4">
+                    <input name="Company" type="text" required :placeholder="t.company" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4">
+                    <textarea name="Message" :placeholder="t.message" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4 md:col-span-2" rows="4"></textarea>
+                    <button type="submit" class="w-full bg-black text-white py-5 rounded-2xl font-black uppercase tracking-widest md:col-span-2" x-text="t.sendInquiry"></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function whitemarsApp() {
+            return {
+                lang: 'en',
+                view: 'home',
+                scrolled: false,
+                isMenuOpen: false,
+                currentSlide: 0,
+                isDemoModalOpen: false,
+                isConfigModalOpen: false,
+                isQuoteModalOpen: false,
+                selectedModel: null,
+                lithium: false,
+                showAnnouncement: true,
+                announcementTitle: "Limited Offer",
+                announcementText: "Special launch discount available this month.",
+                contactInfo: {
+                    phone: '+20 115 599 8338',
+                    salesEmail: 'sales@white-mars.com',
+                    supportEmail: 'support@white-mars.com',
+                    securityEmail: 'security@white-mars.com'
+                },
+                heroSlides: [
+                    {
+                        image: 'https://ik.imagekit.io/6aokdqfct/4f960841-7dda-4985-a05e-a5c0ae487683.jpeg',
+                        titleEn: 'THE FUTURE OF CONTROLLED MOBILITY',
+                        titleAr: 'مستقبل التنقل المُنضبط',
+                        subtitleEn: 'Premium electric vehicles designed for compounds, resorts, and campuses.',
+                        subtitleAr: 'مركبات كهربائية فاخرة مصممة للمجمعات السكنية والمنتجعات والجامعات.'
+                    },
+                    {
+                        image: 'https://ik.imagekit.io/6aokdqfct/security%20hero%20.jpeg?updatedAt=1772063987425',
+                        titleEn: 'GUARDIAN: SECURITY PATROL',
+                        titleAr: 'جارديان: دوريات أمنية',
+                        subtitleEn: 'Silent, efficient, and highly visible security presence.',
+                        subtitleAr: 'تواجد أمني صامت وفعال وواضح.'
+                    },
+                    {
+                        image: 'https://ik.imagekit.io/6aokdqfct/IMG_0222.jpeg',
+                        titleEn: 'NOVA 2: LUXURY DEFINED',
+                        titleAr: 'نوفا 2: تعريف الفخامة',
+                        subtitleEn: 'Unparalleled comfort and efficiency for urban environments.',
+                        subtitleAr: 'راحة وكفاءة لا مثيل لهما للبيئات الحضرية.'
+                    },
+                    {
+                        image: 'https://ik.imagekit.io/6aokdqfct/nova%20hero%20.jpeg?updatedAt=1772064076299',
+                        titleEn: 'NOVA 4: PREMIUM TOURING',
+                        titleAr: 'نوفا 4: تجول فاخر',
+                        subtitleEn: 'The pinnacle of electric mobility for resorts and private communities.',
+                        subtitleAr: 'قمة التنقل الكهربائي للمنتجعات والمجمعات الخاصة.'
+                    },
+                    {
+                        image: 'https://ik.imagekit.io/6aokdqfct/t4%20hero%20.jpeg',
+                        titleEn: 'T4: ELEVATED MOBILITY',
+                        titleAr: 'T4: تنقل متميز',
+                        subtitleEn: 'Experience the next level of luxury in campus transportation.',
+                        subtitleAr: 'اختبر المستوى التالي من الفخامة في النقل داخل الحرم الجامعي.'
+                    }
+                ],
+                models: [
+                    {
+                        id: 'guardian',
+                        name: 'Guardian',
+                        nameAr: 'جارديان',
+                        typeEn: 'Security',
+                        typeAr: 'أمن',
+                        image: 'https://ik.imagekit.io/6aokdqfct/guardian.jpeg',
+                        basePrice: null,
+                        description: 'Security patrol in compounds and resorts',
+                        descriptionAr: 'دوريات أمنية في المجمعات والمنتجعات',
+                        specs: { seats: '4+', range: '80 km', rangeAr: '80 كم' }
+                    },
+                    {
+                        id: 'nova2',
+                        name: 'Nova 2',
+                        nameAr: 'نوفا 2',
+                        typeEn: 'Touring',
+                        typeAr: 'تجول',
+                        image: 'https://ik.imagekit.io/6aokdqfct/nova%202.jpeg',
+                        basePrice: 205000,
+                        description: 'Urban efficiency redefined',
+                        descriptionAr: 'كفاءة حضرية متطورة',
+                        specs: { seats: '4', range: '80 km', rangeAr: '80 كم' }
+                    },
+                    {
+                        id: 't2',
+                        name: 'T2',
+                        nameAr: 'T2',
+                        typeEn: 'Touring',
+                        typeAr: 'تجول',
+                        image: 'https://ik.imagekit.io/6aokdqfct/t2%20.jpeg',
+                        basePrice: 210000,
+                        description: 'The versatile commuter',
+                        descriptionAr: 'وسيلة تنقل متعددة الاستخدامات',
+                        specs: { seats: '4', range: '80 km', rangeAr: '80 كم' }
+                    },
+                    {
+                        id: 't4',
+                        name: 'T4',
+                        nameAr: 'T4',
+                        typeEn: 'Touring',
+                        typeAr: 'تجول',
+                        image: 'https://ik.imagekit.io/6aokdqfct/t4.jpeg',
+                        basePrice: 269000,
+                        description: 'Premium touring and internal transport',
+                        descriptionAr: 'تجول فاخر ونقل داخلي',
+                        specs: { seats: '4+', range: '80 km', rangeAr: '80 كم' }
+                    },
+                    {
+                        id: 'nova4',
+                        name: 'Nova 4',
+                        nameAr: 'نوفا 4',
+                        typeEn: 'Premium Touring',
+                        typeAr: 'تجول فاخر',
+                        image: 'https://ik.imagekit.io/6aokdqfct/nova%204.jpeg',
+                        basePrice: 249000,
+                        description: 'Premium touring and internal transport',
+                        descriptionAr: 'تجول فاخر ونقل داخلي',
+                        specs: { seats: '4+', range: '80 km', rangeAr: '80 كم' }
+                    }
+                ],
+                features: [
+                    { title: 'Official Invoicing', desc: 'Full corporate compliance with official invoicing available for all B2B transactions.' },
+                    { title: 'Registered Business', desc: 'Whitemars is a fully registered business entity in Egypt, ensuring legal security.' },
+                    { title: 'Local Support', desc: 'Direct importer with dedicated local support teams for maintenance and assistance.' },
+                    { title: 'Service-Ready', desc: 'Every delivery includes onboarding and operational training for your staff.' }
+                ],
+                useCases: [
+                    { title: 'Security Patrol', desc: 'Optimized for compounds and resorts.', img: 'https://ik.imagekit.io/6aokdqfct/guardian.jpeg' },
+                    { title: 'Compound Transport', desc: 'Premium mobility for residents.', img: 'https://ik.imagekit.io/6aokdqfct/nova%202.jpeg' },
+                    { title: 'Resort Mobility', desc: 'Enhance hospitality operations.', img: 'https://ik.imagekit.io/6aokdqfct/t2%20.jpeg' }
+                ],
+                translations: {
+                    en: {
+                        whatWeDo: 'What We Do', models: 'Models', ecoRider: 'Eco Rider', contact: 'Contact', bookDemo: 'Book a Demo', viewModels: 'View Models', builtForReal: 'Built for Real Operations', whoWeAreDesc: 'Whitemars is Egypt’s leading electric mobility brand, specializing in premium compact electric vehicles for compounds, resorts, and campuses.', securityPatrol: 'Security Patrol', securityPatrolDesc: 'Optimized for compounds and resorts.', compoundTransport: 'Compound Transport', compoundTransportDesc: 'Premium mobility for residents.', theFleet: 'The Fleet', price: 'Price', byRequest: 'By Request', seats: 'Seats', range: 'Range', configure: 'Configure', requestQuote: 'Request Quote', serviceSupport: 'Service & Support', serviceSupportTitle: 'Service, Spare Parts & After-Sales Support', afterSalesDesc: 'Maintenance support is available and handled by the Whitemars service team.', spareParts: 'Local spare parts availability', maintTeam: 'Professional maintenance team', techSupport: 'Dedicated technical support', homeServiceTitle: 'Home Service', homeServiceDesc: 'Our service team can visit your location to perform maintenance and support when needed.', getInTouch: 'Get in Touch', fullName: 'Full Name', phone: 'Phone', email: 'Email', company: 'Company / Facility', message: 'Message', sendInquiry: 'Send Inquiry', requestDemo: 'Request Demo', lithiumOption: 'Lithium Option', rights: 'All rights reserved.', aboutWhitemars: 'About Whitemars', legal: 'Legal', privacyPolicy: 'Privacy Policy', termsOfService: 'Terms of Service', cookiePolicy: 'Cookie Policy', useCases: 'Use Cases', ecoRiderPlatform: 'Eco Rider Platform', ecoRiderDesc: 'Eco Rider is Whitemars’ proprietary electric mobility platform.', openPlatform: 'Open Platform', inStock: 'In Stock', salesInquiries: 'Sales inquiries', supportInquiries: 'Support inquiries', securityInquiries: 'Security sector inquiries'
+                    },
+                    ar: {
+                        whatWeDo: 'ماذا نقدم', models: 'الموديلات', ecoRider: 'إيكو رايدر', contact: 'تواصل', bookDemo: 'حجز تجربة', viewModels: 'عرض الموديلات', builtForReal: 'مصمم للعمليات الحقيقية', whoWeAreDesc: 'وايت مارس هي العلامة التجارية الرائدة للتنقل الكهربائي في مصر، والمتخصصة في المركبات الكهربائية المدمجة الفاخرة للمجمعات والمنتجعات والجامعات.', securityPatrol: 'دورية أمنية', securityPatrolDesc: 'مُحسّن للمجمعات والمنتجعات.', compoundTransport: 'نقل المجمعات', compoundTransportDesc: 'تنقل فاخر للمقيمين.', theFleet: 'الأسطول', price: 'السعر', byRequest: 'حسب الطلب', seats: 'مقاعد', range: 'المدى', configure: 'تخصيص', requestQuote: 'طلب عرض سعر', serviceSupport: 'الخدمة والدعم', serviceSupportTitle: 'الخدمة وقطع الغيار ودعم ما بعد البيع', afterSalesDesc: 'دعم الصيانة متاح ويتم التعامل معه من قبل فريق خدمة وايت مارس.', spareParts: 'توفر قطع الغيار المحلية', maintTeam: 'فريق صيانة محترف', techSupport: 'دعم فني مخصص', homeServiceTitle: 'خدمة منزلية', homeServiceDesc: 'يمكن لفريق الخدمة لدينا زيارة موقعك لإجراء الصيانة والدعم عند الحاجة.', getInTouch: 'تواصل معنا', fullName: 'الاسم الكامل', phone: 'الهاتف', email: 'البريد الإلكتروني', company: 'الشركة / المنشأة', message: 'رسالة', sendInquiry: 'إرسال الطلب', requestDemo: 'طلب تجربة', lithiumOption: 'خيار الليثيوم', rights: 'جميع الحقوق محفوظة.', aboutWhitemars: 'عن وايت مارس', legal: 'قانوني', privacyPolicy: 'سياسة الخصوصية', termsOfService: 'شروط الخدمة', cookiePolicy: 'سياسة ملفات الارتباط', useCases: 'حالات الاستخدام', ecoRiderPlatform: 'منصة إيكو رايدر', ecoRiderDesc: 'إيكو رايدر هي منصة التنقل الكهربائي الخاصة بـ وايت مارس.', openPlatform: 'فتح المنصة', inStock: 'متوفر', salesInquiries: 'استفسارات المبيعات', supportInquiries: 'استفسارات الدعم', securityInquiries: 'استفسارات قطاع الأمن'
+                    }
+                },
+                get t() { return this.translations[this.lang]; },
+                get legalContent() {
+                    return {
+                        privacy: { title: this.t.privacyPolicy, text: this.lang === 'en' ? 'Privacy Policy for Whitemars Electric Mobility.\n\n1. Information Collection: We collect information you provide directly to us via contact forms, including name, email, phone number, and company details.\n2. Use of Information: We use this information to respond to your inquiries, provide quotes, and manage demo requests.\n3. Data Security: We implement appropriate security measures to protect your personal data from unauthorized access or disclosure.\n4. Third-Party Sharing: We do not sell or share your personal information with third parties for marketing purposes.\n5. Your Rights: You have the right to request access to or deletion of your personal data at any time by contacting us at info@whitemars.com.' : 'سياسة الخصوصية لشركة وايت مارس للتنقل الكهربائي.\n\n1. جمع المعلومات: نجمع المعلومات التي تقدمها لنا مباشرة عبر نماذج الاتصال، بما في ذلك الاسم والبريد الإلكتروني ورقم الهاتف وتفاصيل الشركة.\n2. استخدام المعلومات: نستخدم هذه المعلومات للرد على استفساراتك وتقديم عروض الأسعار وإدارة طلبات التجربة.\n3. أمن البيانات: نطبق تدابير أمنية مناسبة لحماية بياناتك الشخصية من الوصول غير المصرح به أو الإفصاح عنها.\n4. المشاركة مع أطراف ثالثة: نحن لا نبيع أو نشارك معلوماتك الشخصية مع أطراف ثالثة لأغراض التسويق.\n5. حقوقك: لديك الحق في طلب الوصول إلى بياناتك الشخصية أو حذفها في أي وقت عن طريق الاتصال بنا على info@whitemars.com.' },
+                        terms: { title: this.t.termsOfService, text: this.lang === 'en' ? 'Terms of Service for Whitemars Electric Mobility.\n\n1. Acceptance of Terms: By accessing this website, you agree to be bound by these Terms of Service and all applicable laws and regulations.\n2. Use License: Permission is granted to temporarily view the materials on Whitemars\' website for personal, non-commercial transitory viewing only.\n3. Disclaimer: The materials on Whitemars\' website are provided on an "as is" basis. Whitemars makes no warranties, expressed or implied.\n4. Limitations: In no event shall Whitemars or its suppliers be liable for any damages arising out of the use or inability to use the materials on the website.' : 'شروط الخدمة لشركة وايت مارس للتنقل الكهربائي.\n\n1. قبول الشروط: من خلال الوصول إلى هذا الموقع، فإنك توافق على الالتزام بشروط الخدمة هذه وجميع القوانين واللوائح المعمول بها.\n2. ترخيص الاستخدام: يُمنح الإذن بعرض المواد مؤقتًا على موقع وايت مارس للعرض الشخصي وغير التجاري العابر فقط.\n3. إخلاء المسؤولية: يتم توفير المواد على موقع وايت مارس على أساس "كما هي". لا تقدم وايت مارس أي ضمانات، صريحة أو ضمنية.\n4. القيود: لن تتحمل وايت مارس أو موردوها بأي حال من الأحوال المسؤولية عن أي أضرار تنشأ عن استخدام أو عدم القدرة على استخدام المواد الموجودة على الموقع.' },
+                        cookies: { title: this.t.cookiePolicy, text: this.lang === 'en' ? 'Cookie Policy for Whitemars Electric Mobility.\n\n1. What Are Cookies: Cookies are small text files that are placed on your computer or mobile device when you visit our website.\n2. How We Use Cookies: We use cookies to understand how you use our website, remember your preferences (such as language selection), and improve your browsing experience.\n3. Types of Cookies: We use essential cookies for website functionality and analytics cookies to measure website performance.\n4. Managing Cookies: You can control and manage cookies through your browser settings. Please note that removing or blocking cookies may impact your user experience on our site.' : 'سياسة ملفات الارتباط لشركة وايت مارس للتنقل الكهربائي.\n\n1. ما هي ملفات الارتباط: ملفات الارتباط هي ملفات نصية صغيرة يتم وضعها على جهاز الكمبيوتر أو الجهاز المحمول الخاص بك عند زيارة موقعنا.\n2. كيف نستخدم ملفات الارتباط: نستخدم ملفات الارتباط لفهم كيفية استخدامك لموقعنا، وتذكر تفضيلاتك (مثل اختيار اللغة)، وتحسين تجربة التصفح الخاصة بك.\n3. أنواع ملفات الارتباط: نستخدم ملفات ارتباط أساسية لوظائف الموقع وملفات ارتباط تحليلية لقياس أداء الموقع.\n4. إدارة ملفات الارتباط: يمكنك التحكم في ملفات الارتباط وإدارتها من خلال إعدادات المتصفح الخاص بك. يرجى ملاحظة أن إزالة ملفات الارتباط أو حظرها قد يؤثر على تجربة المستخدم الخاصة بك على موقعنا.' }
+                    };
+                },
+                init() {
+                    window.addEventListener('scroll', () => { this.scrolled = window.scrollY > 50; });
+                    setInterval(() => { this.currentSlide = (this.currentSlide + 1) % this.heroSlides.length; }, 6000);
+                },
+                toggleLang() {
+                    this.lang = this.lang === 'en' ? 'ar' : 'en';
+                    document.documentElement.dir = this.lang === 'ar' ? 'rtl' : 'ltr';
+                    document.documentElement.lang = this.lang;
+                },
+                nextSlide() { this.currentSlide = (this.currentSlide + 1) % this.heroSlides.length; },
+                prevSlide() { this.currentSlide = (this.currentSlide - 1 + this.heroSlides.length) % this.heroSlides.length; },
+                openConfig(model) { this.selectedModel = model; this.lithium = false; this.isConfigModalOpen = true; },
+                openQuote(model) { this.selectedModel = model; this.isQuoteModalOpen = true; },
+                get totalPrice() { return (this.selectedModel?.basePrice || 0) + (this.lithium ? 90000 : 0); }
+            };
+        }
+    </script>
+</body>
+</html>
